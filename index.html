@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MWA Digital Freedom OS v4.3.1 (Licensed Reseller Edition)</title>
+<style>
+:root{--bg:#000;--fg:#fff;--card:#111;--line:#222;--brand1:#4b0082;--brand2:#ffd700}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg);margin:0}
+header.app-header{text-align:center;background:linear-gradient(90deg,var(--brand1),var(--brand2));padding:16px 12px}
+header .tagline{opacity:.9}
+.nav-bar{display:flex;flex-wrap:wrap;justify-content:center;background:#111;padding:6px}
+.nav-bar button{margin:4px 6px;padding:10px 16px;border:none;border-radius:12px;background:var(--brand1);color:#fff;cursor:pointer;font-weight:700}
+.nav-bar button:hover{background:var(--brand2);color:#000}
+.tab{display:none;padding:16px;max-width:1200px;margin:0 auto}
+.tab.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+textarea,input,select{width:100%;max-width:100%;margin:8px 0;padding:10px;border-radius:10px;border:1px solid #333;background:#0b0b0b;color:#eee}
+button{font-weight:700;border-radius:10px}
+button.small{font-size:.9rem;padding:6px 10px}
+button.danger{background:#4b0000;color:#fff}
+footer{text-align:center;padding:12px;background:#111;color:#ccc;margin-top:24px}
+pre{white-space:pre-wrap;word-wrap:break-word}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#222;color:#ddd;font-size:.8rem;margin:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+hr.sep{border:none;border-top:1px solid #333;margin:12px 0}
+fieldset{border:1px solid #333;border-radius:12px;padding:8px 12px}
+legend{opacity:.8}
+</style>
+</head>
+<body>
+<header class="app-header">
+  <h1>MWA Digital Freedom OS v4.3.1 (Licensed Reseller Edition)</h1>
+  <p class="tagline">Creator Studio • Prompts • Hooks • Setup Tracker • Advanced Tools (Content • Calendar • Captions • UTM • Hashtags • Checklist)</p>
+</header>
+
+<nav class="nav-bar">
+  <button data-tab="studio">Creator Studio</button>
+  <button data-tab="prompts">Prompts</button>
+  <button data-tab="hooks">Hooks</button>
+  <button data-tab="tracker">Setup Tracker</button>
+  <button data-tab="advanced">Advanced Tools</button>
+</nav>
+
+<main>
+  <!-- Creator Studio -->
+  <section id="studio" class="tab active">
+    <h2>Creator Studio</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Your Goals</h3>
+        <input id="goalMonthly" placeholder="Monthly income goal (e.g., 5000)" />
+        <input id="goalPosts" placeholder="Daily posts goal (e.g., 2)" />
+        <button id="saveGoals">Save Goals</button>
+      </div>
+      <div class="card">
+        <h3>Progress</h3>
+        <p id="progressSummary">No data yet.</p>
+        <button id="recalcGrowth">Recalculate Growth</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prompts -->
+  <section id="prompts" class="tab">
+    <h2>Prompts</h2>
+    <p id="promptText">Click New Prompt for today’s idea.</p>
+    <button id="newPrompt">New Prompt</button>
+    <button id="clearPromptHistory" class="danger">Clear Prompt History</button>
+    <div id="promptHistory"></div>
+  </section>
+
+  <!-- Hooks -->
+  <section id="hooks" class="tab">
+    <h2>Hooks</h2>
+    <select id="hookTone">
+      <option value="bold">Bold & Sassy</option>
+      <option value="friendly">Friendly & Warm</option>
+      <option value="proof">Proof-Based & Direct</option>
+    </select>
+    <button id="generateHook">Generate Hook</button>
+    <p id="hookOutput"></p>
+    <div id="hookHistory"></div>
+  </section>
+
+  <!-- Setup Tracker -->
+  <section id="tracker" class="tab">
+    <h2>Setup Tracker</h2>
+    <button id="resetTracker" class="danger">Reset Tracker</button>
+    <ul id="setupList"></ul>
+  </section>
+
+  <!-- Advanced Tools (grouped) -->
+  <section id="advanced" class="tab">
+    <h2>Advanced Tools</h2>
+
+    <div class="grid">
+      <!-- Content Generator -->
+      <div class="card">
+        <h3>📝 Content Generator</h3>
+        <input id="cgTopic" placeholder="Topic (e.g., digital freedom for Gen X women)" />
+        <input id="cgAudience" placeholder="Audience (e.g., Gen X, grandparents, creators)" />
+        <select id="cgTone">
+          <option value="bold">Bold & Sassy</option>
+          <option value="friendly">Friendly & Warm</option>
+          <option value="proof">Proof-Based & Direct</option>
+        </select>
+        <input id="cgCTA" placeholder="CTA (e.g., DM 'RESET' for access)" />
+        <button id="cgGenerate">Generate Content</button>
+        <textarea id="cgOutput" rows="10" placeholder="Generated content appears here..."></textarea>
+        <button id="cgSave">Save to Content History</button>
+        <div id="cgHistory"></div>
+      </div>
+
+      <!-- Calendar / Planner -->
+      <div class="card">
+        <h3>🗓️ Calendar / Planner</h3>
+        <div class="row">
+          <input id="calDate" type="date" />
+          <input id="calTask" placeholder="Task for selected date" />
+          <button id="calAdd" class="small">Add Task</button>
+        </div>
+        <ul id="calList"></ul>
+      </div>
+
+      <!-- Caption Builder -->
+      <div class="card">
+        <h3>🏷️ Caption Builder</h3>
+        <select id="capTemplate">
+          <option value="hook_body_proof_cta">Hook → Body → Proof → CTA</option>
+          <option value="story_shift_cta">Story → Shift → CTA</option>
+          <option value="tip_tip_cta">Tip → Tip → CTA</option>
+        </select>
+        <textarea id="capNotes" placeholder="Notes: pain point, benefit, tiny win, link/CTA..."></textarea>
+        <button id="capBuild">Build Caption</button>
+        <textarea id="capOutput" rows="8" placeholder="Your caption appears here..."></textarea>
+        <button id="capSave">Save Caption</button>
+        <div id="capHistory"></div>
+      </div>
+
+      <!-- UTM Builder -->
+      <div class="card">
+        <h3>🔗 UTM Builder</h3>
+        <input id="utmBase" placeholder="Base URL (https://example.com)" />
+        <div class="row">
+          <input id="utmSource" placeholder="utm_source (instagram)" />
+          <input id="utmMedium" placeholder="utm_medium (bio)" />
+        </div>
+        <div class="row">
+          <input id="utmCampaign" placeholder="utm_campaign (mwa_launch)" />
+          <input id="utmContent" placeholder="utm_content (carousel1)" />
+        </div>
+        <input id="utmTerm" placeholder="utm_term (optional keyword)" />
+        <button id="utmGenerate">Generate URL</button>
+        <p id="utmOutput"></p>
+      </div>
+
+      <!-- Hashtag Generator -->
+      <div class="card">
+        <h3>#️⃣ Hashtag Generator</h3>
+        <input id="htNiche" placeholder="Niche (e.g., digitalentrepreneur)" />
+        <input id="htAudience" placeholder="Audience (e.g., genxwomen, grandparents)" />
+        <select id="htGoal">
+          <option value="reach">Reach</option>
+          <option value="engagement">Engagement</option>
+          <option value="authority">Authority</option>
+        </select>
+        <div class="row">
+          <input id="htCustom" placeholder="Add custom tag without # (e.g., mwalegacybuiltco)" />
+          <button id="htAdd" class="small">Add Tag</button>
+        </div>
+        <div id="htCustomList"></div>
+        <button id="htGenerate">Generate Hashtags</button>
+        <pre id="htOutput"></pre>
+        <button id="htSave">Save Set</button>
+        <div id="htHistory"></div>
+      </div>
+
+      <!-- Checklist -->
+      <div class="card">
+        <h3>☑️ Checklist</h3>
+        <input id="clName" placeholder="Checklist name" />
+        <div class="row">
+          <input id="clItem" placeholder="Item" />
+          <button id="clAdd" class="small">Add Item</button>
+        </div>
+        <div id="clItems"></div>
+        <button id="clSave">Save Checklist</button>
+        <hr class="sep" />
+        <div id="clList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 MWA LegacyBuiltCO — Created by April Lungal. All Rights Reserved.</p>
+  <p>Reseller License: Redistribution or modification without permission is prohibited.</p>
+  <p>Contact: mwalegacybuiltco@gmail.com</p>
+</footer>
+
+<script>
+// ---------- Helpers ----------
+function safeParse(key, fallback){
+  try{ const raw=localStorage.getItem(key); if(!raw) return fallback; const val=JSON.parse(raw); return (val===null||typeof val==='undefined')?fallback:val; }
+  catch(e){ return fallback; }
+}
+function updateGrowth(){
+  const tabs=safeParse('mwa_usage_tabs',{});
+  const prompts=(safeParse('mwa_prompt_history',[])).length;
+  const hooks=(safeParse('mwa_hook_history',[])).length;
+  const contents=(safeParse('mwa_content_history',[])).length;
+  const captions=(safeParse('mwa_caption_history',[])).length;
+  const goals=safeParse('mwa_goals',{});
+  const postsGoal=parseInt(goals.posts||'0',10)||0;
+  const monthlyGoal=parseInt(goals.monthly||'0',10)||0;
+  const score=(tabs.prompts||0)+(tabs.hooks||0)+(tabs.advanced||0)+prompts+hooks+contents+captions;
+  const level=score<10?"Getting Started":score<30?"Finding Flow":score<60?"Consistent Builder":"Momentum Master";
+  const next=postsGoal?`Aim for ${postsGoal} posts today`:"Set a daily posts goal in Your Goals";
+  const target=monthlyGoal?` and pace for $${monthlyGoal}/mo`:"";
+  const el=document.getElementById('progressSummary'); if(el) el.textContent=`Usage: ${score} • Level: ${level}. ${next}${target}. Prompts: ${prompts}, Hooks: ${hooks}, Captions: ${captions}, Content: ${contents}.`;
+}
+
+// ---------- Tabs ----------
+document.querySelectorAll(".nav-bar button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+    document.getElementById(btn.dataset.tab).classList.add("active");
+    const k='mwa_usage_tabs'; const d=safeParse(k,{}); d[btn.dataset.tab]=(d[btn.dataset.tab]||0)+1; localStorage.setItem(k,JSON.stringify(d));
+    updateGrowth();
+  });
+});
+
+// ---------- Creator Studio ----------
+document.getElementById('saveGoals').addEventListener('click',()=>{
+  const monthly=document.getElementById('goalMonthly').value;
+  const posts=document.getElementById('goalPosts').value;
+  localStorage.setItem('mwa_goals', JSON.stringify({monthly,posts}));
+  updateGrowth(); alert('Goals saved ✅');
+});
+document.getElementById('recalcGrowth').addEventListener('click',updateGrowth);
+(function initGoals(){
+  const g=safeParse('mwa_goals',{});
+  if(g.monthly) document.getElementById('goalMonthly').value=g.monthly;
+  if(g.posts) document.getElementById('goalPosts').value=g.posts;
+  updateGrowth();
+})();
+
+// ---------- Prompts ----------
+const basePrompts=["Identity before income: share the belief driving your work today.","Proof: post 1 tiny win or OS result.","Story: a moment you almost quit, and what changed.","Teach: one automation step your audience can do in 3 minutes.","CTA: invite to a DM keyword or link."];
+function smarterPrompt(){ const tabs=safeParse('mwa_usage_tabs',{}); const hist=safeParse('mwa_prompt_history',[]); let p=basePrompts[Math.floor(Math.random()*basePrompts.length)]; if((tabs.prompts||0)>5) p="Carousel: 3 benefits + soft CTA to your offer."; if(hist.length>5) p="Turn a journal insight into a 3-line reel: hook, shift, CTA."; return p; }
+function renderPromptHistory(){ const h=safeParse('mwa_prompt_history',[]); document.getElementById('promptHistory').innerHTML='<h3>Prompt History</h3>'+h.map(p=>`<div class="card"><strong>${p.date}</strong><p>${p.text}</p></div>`).join(''); }
+document.getElementById('newPrompt').addEventListener('click',()=>{ const p=smarterPrompt(); document.getElementById('promptText').textContent=p; const h=safeParse('mwa_prompt_history',[]); h.unshift({date:new Date().toLocaleString(), text:p}); localStorage.setItem('mwa_prompt_history', JSON.stringify(h)); const tabs=safeParse('mwa_usage_tabs',{}); tabs.prompts=(tabs.prompts||0)+1; localStorage.setItem('mwa_usage_tabs',JSON.stringify(tabs)); renderPromptHistory(); updateGrowth(); });
+document.getElementById('clearPromptHistory').addEventListener('click',()=>{ localStorage.setItem('mwa_prompt_history', JSON.stringify([])); renderPromptHistory(); alert('Prompt history cleared'); });
+renderPromptHistory();
+
+// ---------- Hooks ----------
+const hookSets={bold:["Stop scrolling. Start building.","The broke-to-built blueprint nobody told you about.","Over 40? This makes you dangerous online."],friendly:["If we were on a walk, I’d tell you this…","Hey friend—got 30 seconds?","Here’s a shortcut you’ll love."],proof:["I went from $130 to five-figure months.","Systems > motivation. Here’s what I did.","These steps flipped my results fast."]};
+function renderHookHistory(){ const h=safeParse('mwa_hook_history',[]); document.getElementById('hookHistory').innerHTML='<h3>Hook History</h3>'+h.map(x=>`<div class="card"><strong>${x.date}</strong><p>${x.text}</p></div>`).join(''); }
+document.getElementById('generateHook').addEventListener('click',()=>{ const tone=document.getElementById('hookTone').value; const list=hookSets[tone]||hookSets.bold; const text=list[Math.floor(Math.random()*list.length)]; document.getElementById('hookOutput').textContent=text; const h=safeParse('mwa_hook_history',[]); h.unshift({date:new Date().toLocaleString(), text}); localStorage.setItem('mwa_hook_history', JSON.stringify(h)); renderHookHistory(); updateGrowth(); });
+renderHookHistory();
+
+// ---------- Setup Tracker ----------
+const DEFAULT_STEPS=["Set goals in Creator Studio","Add 3 tasks with dates in Planner (Calendar tab)","Write 1 reflection (use Prompts or Content)","Generate a Hashtag set and save it","Build 1 Caption and 1 Hook","Create a Checklist and save it","Generate a UTM URL for your offer","Save 1 Content piece","Recalculate Growth in Studio"];
+function renderTracker(){ const list=document.getElementById('setupList'); const done=safeParse('mwa_setup_done',{}); list.innerHTML=''; DEFAULT_STEPS.forEach((txt,idx)=>{ const li=document.createElement('li'); const l=document.createElement('div'); l.textContent=txt; const r=document.createElement('div'); const b=document.createElement('button'); b.textContent=done[idx]?'Undo':'Mark Done'; b.addEventListener('click',()=>{ done[idx]=!done[idx]; localStorage.setItem('mwa_setup_done', JSON.stringify(done)); const tabs=safeParse('mwa_usage_tabs',{}); tabs.tracker=(tabs.tracker||0)+1; localStorage.setItem('mwa_usage_tabs', JSON.stringify(tabs)); renderTracker(); updateGrowth(); }); r.appendChild(b); li.appendChild(l); li.appendChild(r); list.appendChild(li); }); }
+document.getElementById('resetTracker').addEventListener('click',()=>{ localStorage.removeItem('mwa_setup_done'); renderTracker(); alert('Tracker reset'); });
+renderTracker();
+
+// ---------- Advanced Tools ----------
+// Content Generator
+function buildContent(topic,audience,tone,cta){ const hook={bold:"Stop starting over. Start building.",friendly:"If we were on a walk, I’d tell you this…",proof:"I went from $130 to five-figure months."}[tone]||"Let’s build your next chapter."; const body=`For ${audience||"your audience"}, here’s how to win with ${topic||"your system"} in 3 steps:\n• Clarify your offer\n• Post daily (value + proof)\n• Use simple automation`; const tail=cta||"DM 'RESET' for access or drop a 🖤 for the link."; return `${hook}\n\n${body}\n\nCTA: ${tail}`; }
+function renderContentHistory(){ const h=safeParse('mwa_content_history',[]); document.getElementById('cgHistory').innerHTML='<h3>Content History</h3>'+h.map(x=>`<div class="card"><strong>${x.date}</strong><p>${x.text.replace(/\n/g,'<br>')}</p></div>`).join(''); }
+document.getElementById('cgGenerate').addEventListener('click',()=>{ const t=document.getElementById('cgTopic').value.trim(); const a=document.getElementById('cgAudience').value.trim(); const tone=document.getElementById('cgTone').value; const cta=document.getElementById('cgCTA').value.trim(); document.getElementById('cgOutput').value=buildContent(t,a,tone,cta); });
+document.getElementById('cgSave').addEventListener('click',()=>{ const text=(document.getElementById('cgOutput').value||'').trim(); if(!text){alert('Generate content first'); return;} const h=safeParse('mwa_content_history',[]); h.unshift({date:new Date().toLocaleString(), text}); localStorage.setItem('mwa_content_history', JSON.stringify(h)); renderContentHistory(); updateGrowth(); alert('Content saved ✅'); });
+renderContentHistory();
+
+// Calendar / Planner
+function renderCal(){ const date=document.getElementById('calDate').value; const list=document.getElementById('calList'); const all=safeParse('mwa_calendar',{}); const tasks=all[date]||[]; list.innerHTML=''; tasks.forEach((t,i)=>{ const li=document.createElement('li'); li.textContent=t; const b=document.createElement('button'); b.className='small'; b.textContent='Done'; b.addEventListener('click',()=>{ tasks.splice(i,1); all[date]=tasks; localStorage.setItem('mwa_calendar', JSON.stringify(all)); renderCal(); updateGrowth(); }); li.appendChild(b); list.appendChild(li); }); }
+document.getElementById('calDate').addEventListener('change',renderCal);
+document.getElementById('calAdd').addEventListener('click',()=>{ const date=document.getElementById('calDate').value; if(!date){alert('Pick a date'); return;} const task=document.getElementById('calTask').value.trim(); if(!task){alert('Enter a task'); return;} const all=safeParse('mwa_calendar',{}); all[date]=(all[date]||[]); all[date].push(task); localStorage.setItem('mwa_calendar', JSON.stringify(all)); document.getElementById('calTask').value=''; renderCal(); updateGrowth(); });
+// default date today
+(function(){ const today=new Date().toISOString().slice(0,10); document.getElementById('calDate').value=today; renderCal(); })();
+
+// Caption Builder
+function buildCaption(tpl,notes){ const cta="DM 'RESET' for access or drop a 🖤 for the link."; if(tpl==='story_shift_cta'){ return `STORY → ${notes||"Share a moment you almost quit."}\nSHIFT → The belief that changed it.\nCTA → ${cta}`; } if(tpl==='tip_tip_cta'){ return `TIP 1 → ${notes||"Share a quick win."}\nTIP 2 → Add one more.\nCTA → ${cta}`; } return `HOOK → Punchy and specific.\n\nBODY → ${notes||"Speak to pain/shift/result in real language."}\n\nPROOF → Share 1 tiny win or lesson.\n\nCTA → ${cta}`; }
+function renderCapHistory(){ const h=safeParse('mwa_caption_history',[]); document.getElementById('capHistory').innerHTML='<h3>Caption History</h3>'+h.map(x=>`<div class="card"><strong>${x.date}</strong><p>${x.text.replace(/\n/g,'<br>')}</p></div>`).join(''); }
+document.getElementById('capBuild').addEventListener('click',()=>{ const tpl=document.getElementById('capTemplate').value; const notes=document.getElementById('capNotes').value.trim(); document.getElementById('capOutput').value=buildCaption(tpl,notes); });
+document.getElementById('capSave').addEventListener('click',()=>{ const text=(document.getElementById('capOutput').value||'').trim(); if(!text){alert('Build a caption first'); return;} const h=safeParse('mwa_caption_history',[]); h.unshift({date:new Date().toLocaleString(), text}); localStorage.setItem('mwa_caption_history', JSON.stringify(h)); renderCapHistory(); updateGrowth(); alert('Caption saved ✅'); });
+renderCapHistory();
+
+// UTM Builder
+document.getElementById('utmGenerate').addEventListener('click',()=>{ const base=document.getElementById('utmBase').value.trim(); if(!base){alert('Add a base URL'); return;} let url; try{ url=new URL(base); }catch(e){ alert('Invalid base URL'); return; } const src=document.getElementById('utmSource').value.trim(); const med=document.getElementById('utmMedium').value.trim(); const cam=document.getElementById('utmCampaign').value.trim(); const con=document.getElementById('utmContent').value.trim(); const term=document.getElementById('utmTerm').value.trim(); if(src) url.searchParams.set('utm_source',src); if(med) url.searchParams.set('utm_medium',med); if(cam) url.searchParams.set('utm_campaign',cam); if(con) url.searchParams.set('utm_content',con); if(term) url.searchParams.set('utm_term',term); const out=document.getElementById('utmOutput'); out.textContent=url.toString(); const h=safeParse('mwa_utm_history',[]); h.unshift({date:new Date().toLocaleString(), url:url.toString()}); localStorage.setItem('mwa_utm_history', JSON.stringify(h)); updateGrowth(); });
+
+// Hashtag Generator
+let htCustomTags=[];
+function renderHtCustom(){ const box=document.getElementById('htCustomList'); box.innerHTML=htCustomTags.map((t,i)=>`<span class='badge'>#${t} <button data-i='${i}' class='small'>x</button></span>`).join(' '); box.querySelectorAll('button').forEach(b=>b.addEventListener('click',e=>{ htCustomTags.splice(parseInt(e.target.dataset.i),1); renderHtCustom(); })); }
+function genHashtags(niche,audience,goal){ const base=[niche,audience,"mwa","legacybuilt","digitalfreedom","builtnevergiven"].filter(Boolean).map(s=>"#"+s.replace(/\s+/g,'')); const med=["#digitalbusiness","#contentcreator","#sidehustle","#onlineincome","#womeninbusiness","#genxentrepreneur","#grandmapreneur"]; const large=["#entrepreneur","#smallbusiness","#motivation","#success"]; let mix=[]; if(goal==='reach'){mix=[...large.slice(0,3),...med.slice(0,7),...base.slice(0,10)];} if(goal==='engagement'){mix=[...med.slice(0,7),...base.slice(0,12),...large.slice(0,2)];} if(goal==='authority'){mix=[...base.slice(0,12),...med.slice(0,6),...large.slice(0,2)];} const set=Array.from(new Set([...mix,...htCustomTags.map(t=>t.startsWith('#')?t:'#'+t.replace(/\s+/g,''))])).slice(0,30); return set; }
+document.getElementById('htAdd').addEventListener('click',()=>{ const v=document.getElementById('htCustom').value.trim().replace(/^#/,''); if(!v){alert('Type a tag'); return;} htCustomTags.push(v); document.getElementById('htCustom').value=''; renderHtCustom(); });
+document.getElementById('htGenerate').addEventListener('click',()=>{ const tags=genHashtags(document.getElementById('htNiche').value.trim(), document.getElementById('htAudience').value.trim(), document.getElementById('htGoal').value); document.getElementById('htOutput').textContent=tags.join(' '); const tabs=safeParse('mwa_usage_tabs',{}); tabs.advanced=(tabs.advanced||0)+1; localStorage.setItem('mwa_usage_tabs', JSON.stringify(tabs)); updateGrowth(); });
+document.getElementById('htSave').addEventListener('click',()=>{ const tags=(document.getElementById('htOutput').textContent||'').trim().split(/\s+/).filter(Boolean); if(!tags.length){alert('Generate first'); return;} const h=safeParse('mwa_hashtag_history',[]); h.unshift({date:new Date().toLocaleString(), tags}); localStorage.setItem('mwa_hashtag_history', JSON.stringify(h)); document.getElementById('htHistory').innerHTML='<h3>Saved Sets</h3>'+h.map(x=>`<div class='card'><strong>${x.date}</strong><p>${x.tags.join(' ')}</p></div>`).join(''); alert('Hashtags saved ✅'); });
+document.getElementById('htHistory').innerHTML='<h3>Saved Sets</h3>'+safeParse('mwa_hashtag_history',[]).map(x=>`<div class='card'><strong>${x.date}</strong><p>${x.tags.join(' ')}</p></div>`).join('');
+renderHtCustom();
+
+// Checklist
+let clDraft=[];
+function renderClDraft(){ document.getElementById('clItems').innerHTML=clDraft.map((t,i)=>`<div class='card'>${i+1}. ${t} <button data-i='${i}' class='small'>Delete</button></div>`).join(''); document.querySelectorAll('#clItems button').forEach(b=>b.addEventListener('click',e=>{ clDraft.splice(parseInt(e.target.dataset.i),1); renderClDraft(); })); }
+function renderClSaved(){ const wrap=document.getElementById('clList'); const sets=safeParse('mwa_checklists',[]); wrap.innerHTML=sets.map((s,idx)=>`<fieldset><legend>${s.name}</legend>` + s.items.map((x,i)=>{ const id=`cl_${idx}_${i}`; const done=safeParse('mwa_check_progress',{})[s.name]?.[i]||false; return `<div><input type='checkbox' id='${id}' ${done?'checked':''}/> <label for='${id}'>${x}</label></div>`; }).join('') + `<div style='margin-top:6px'><button data-idx='${idx}' class='small useCl'>Reset Progress</button></div></fieldset>`).join(''); wrap.querySelectorAll('.useCl').forEach(b=>b.addEventListener('click',e=>{ const i=parseInt(e.target.dataset.idx); const sets=safeParse('mwa_checklists',[]); const set=sets[i]; const prog=safeParse('mwa_check_progress',{}); prog[set.name]=Array(set.items.length).fill(false); localStorage.setItem('mwa_check_progress', JSON.stringify(prog)); renderClSaved(); })); wrap.querySelectorAll("input[type='checkbox']").forEach((cb)=>{ cb.addEventListener('change',()=>{ const parts=cb.id.split('_'); const idx=parseInt(parts[1]); const i=parseInt(parts[2]); const sets=safeParse('mwa_checklists',[]); const set=sets[idx]; const prog=safeParse('mwa_check_progress',{}); prog[set.name]=prog[set.name]||Array(set.items.length).fill(false); prog[set.name][i]=cb.checked; localStorage.setItem('mwa_check_progress', JSON.stringify(prog)); }); }); }
+document.getElementById('clAdd').addEventListener('click',()=>{ const v=document.getElementById('clItem').value.trim(); if(!v){alert('Add an item'); return;} clDraft.push(v); document.getElementById('clItem').value=''; renderClDraft(); });
+document.getElementById('clSave').addEventListener('click',()=>{ const name=document.getElementById('clName').value.trim(); if(!name){alert('Name your checklist'); return;} const sets=safeParse('mwa_checklists',[]); sets.unshift({name, items:clDraft.slice()}); localStorage.setItem('mwa_checklists', JSON.stringify(sets)); clDraft=[]; document.getElementById('clName').value=''; renderClDraft(); renderClSaved(); updateGrowth(); alert('Checklist saved ✅'); });
+renderClDraft(); renderClSaved();
+</script>
+</body>
+</html>
